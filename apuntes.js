@@ -32,8 +32,8 @@
   let pendingOpen = null;
 
   const mNum = m => String(m || '').replace(/\D/g, '');
-  const shortM = m => 'M' + mNum(m);
-  const slugOf = m => (mods.find(x => x.m === m) || {}).slug || ('modulo-' + mNum(m));
+  const shortM = m => String(m || '').toUpperCase();
+  const slugOf = m => (mods.find(x => x.m === m) || {}).slug || (/^m\d+$/.test(m) ? 'modulo-' + mNum(m) : m);
   const topicOf = (m, id) => { const ix = idx.get(m); return ix && ix.topics ? ix.topics.find(t => t.id === id) : null; };
   const tidOfBlock = b => (/^(ua\d+-t\d+)/.exec(b || '') || [])[1] || '';
   function topicLabel(m, id){ const t = topicOf(m, id); const r = /^ua(\d+)-t(\d+)$/.exec(id || ''); return shortM(m) + ' · ' + (t ? t.ua.toUpperCase() + ' ' + t.n : r ? 'UA' + r[1] + ' T' + (+r[2]) : id); }
@@ -66,7 +66,7 @@
   }
 
   // ---------- texto del apunte: **negrita**, "- " viñetas, "> " citas con ⟨m1:bloque⟩
-  const TOK = /\s*⟨(m\d+):([a-z0-9-]+)⟩\s*$/;
+  const TOK = /\s*⟨([a-z]+\d+):([a-z0-9-]+)⟩\s*$/;
   const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   function md(tx){
     let h = '', list = false;
@@ -511,7 +511,7 @@ body.repaso .aprn{display:block;margin:-.3em 0 1.1em;padding:6px 12px;border-lef
   }
 
   fetch(BASE + 'modules.json', { cache: 'no-store' }).then(r => r.json()).then(ms => {
-    mods = (Array.isArray(ms) ? ms : []).map(x => Object.assign({}, x, { m: 'm' + mNum(x.slug) }));
+    mods = (Array.isArray(ms) ? ms : []).map(x => Object.assign({}, x, { m: x.store || ('m' + mNum(x.slug)) }));
     if (PAGE) { mods.forEach(m => ensureHl(m.m)); if (gotFirst) buildMissing(); }
     render();
   }).catch(() => {});

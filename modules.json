@@ -2,26 +2,36 @@
  {
   "slug": "modulo-1",
   "label": "Módulo 1",
-  "name": "Historia y Cultura de la Moda"
+  "name": "Historia y Cultura de la Moda",
+  "store": "m1",
+  "section": "Máster · Dirección y Gestión de Empresas de Moda"
  },
  {
   "slug": "modulo-2",
   "label": "Módulo 2",
-  "name": "Sistemas Empresariales"
+  "name": "Sistemas Empresariales",
+  "store": "m2",
+  "section": "Máster · Dirección y Gestión de Empresas de Moda"
  },
  {
   "slug": "modulo-3",
   "label": "Módulo 3",
-  "name": "Gestión Empresarial I"
+  "name": "Gestión Empresarial I",
+  "store": "m3",
+  "section": "Máster · Dirección y Gestión de Empresas de Moda"
  },
  {
   "slug": "modulo-4",
   "label": "Módulo 4",
-  "name": "Gestión Empresarial II"
+  "name": "Gestión Empresarial II",
+  "store": "m4",
+  "section": "Máster · Dirección y Gestión de Empresas de Moda"
  },
  {
   "slug": "modulo-5",
   "label": "Módulo 5",
-  "name": "New-Era Digital Business"
+  "name": "New-Era Digital Business",
+  "store": "m5",
+  "section": "Máster · Dirección y Gestión de Empresas de Moda"
  }
 ]

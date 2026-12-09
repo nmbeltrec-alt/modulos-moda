@@ -82,7 +82,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { initializeFirestore, memoryLocalCache, doc, getDoc, getDocsFromServer, setDoc, deleteDoc, collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-const APV = '20261111a';
+const APV = '20261208a';
 const $ = id => document.getElementById(id);
 const say = t => { $('gmsg').textContent = t; };
 if (!window.FIREBASE_CONFIG) { say('Falta la configuración de Firebase.'); throw new Error('no config'); }

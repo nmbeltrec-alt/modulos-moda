@@ -845,7 +845,7 @@ function shim(uid){
   } };
 }
 
-const APV = '20261111a';
+const APV = '20261208a';
 function apx(uid){
   const col = n => collection(fs, 'users', uid, n);
   const toMap = s => { const m = new Map(); s.docs.forEach(d => m.set(d.id, d.data())); return m; };
@@ -924,7 +924,10 @@ async function moduleNav(){
     const mods = await (await fetch('../modules.json', { cache: 'no-store' })).json();
     if (!Array.isArray(mods) || mods.length < 2) return;
     const sel = document.createElement('select'); sel.id = 'modSel'; sel.setAttribute('aria-label', 'Cambiar de módulo');
-    mods.forEach(m => { const o = document.createElement('option'); o.value = m.slug; o.textContent = m.label + ' · ' + m.name; if (m.slug === here) o.selected = true; sel.appendChild(o); });
+    const secs = [...new Set(mods.map(m => m.section || ''))];
+    mods.forEach(m => { const o = document.createElement('option'); o.value = m.slug; o.textContent = m.label + ' · ' + m.name; if (m.slug === here) o.selected = true;
+      let par = sel; if (secs.length > 1) { const lab = m.section || 'Máster'; par = [...sel.children].find(g => g.label === lab); if (!par) { par = document.createElement('optgroup'); par.label = lab; sel.appendChild(par); } }
+      par.appendChild(o); });
     sel.onchange = () => { location.href = '../' + sel.value + '/'; };
     wrap.appendChild(sel);
   } catch (e) {}
