@@ -33,5 +33,12 @@
   "name": "New-Era Digital Business",
   "store": "m5",
   "section": "Máster · Dirección y Gestión de Empresas de Moda"
+ },
+ {
+  "slug": "postgrado-1",
+  "label": "Módulo 1",
+  "name": "Neuromarketing",
+  "store": "p1",
+  "section": "Postgrado · Comportamiento del Consumidor"
  }
 ]
